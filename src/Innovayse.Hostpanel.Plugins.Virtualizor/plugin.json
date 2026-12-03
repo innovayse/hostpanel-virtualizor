@@ -1,0 +1,41 @@
+{
+  "manifestVersion": 2,
+  "id": "virtualizor",
+  "name": "Virtualizor",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Virtual servers on a Virtualizor panel through its Admin API: create, start, stop, restart, suspend, unsuspend, delete, rebuild, change plan, reset the root password, usage with bandwidth used, VNC console endpoint, plan and OS template lists, and server listing. Product option: serverId (the node to create on).",
+  "type": "Provisioning",
+  "category": "Hosting / Provisioning",
+  "color": "#1f6fb5",
+  "tags": ["hosting", "provisioning", "virtual-server", "vps", "virtualizor"],
+  "entryPoint": "Innovayse.Hostpanel.Plugins.Virtualizor.Application.VirtualizorProvisioningProvider",
+  "sdkVersion": "1.0",
+  "sdkPackageVersion": "3.19.0",
+  "license": "Proprietary",
+  "minHostVersion": "0.12.0",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-virtualizor#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-virtualizor/issues",
+  "showInIntegrations": true,
+  "integrationsCategory": "Provisioning",
+  "serverAccountIdLabel": "Owner user ID",
+  "capabilities": [
+    "virtualServer",
+    "virtualServerList",
+    "virtualServerConsole"
+  ],
+  "serverModules": [
+    "virtualizor"
+  ],
+  "settings": [
+    {
+      "key": "serverId",
+      "label": "Default node",
+      "type": "number",
+      "required": false,
+      "description": "The Virtualizor server id (serid) new servers are created on when the product sets no serverId option. 0 is the master node, which is also used when this is empty.",
+      "placeholder": "0"
+    }
+  ]
+}
