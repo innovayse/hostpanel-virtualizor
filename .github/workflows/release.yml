@@ -160,17 +160,18 @@ jobs:
 
       # The plugin is built and staged here, in the job that has no secret, so no code of the plugin ever runs in a
       # job that holds the signing key. The release job only signs what this job produced.
-      - name: Stage the package folder (the assembly, the manifest and the changelog, nothing else)
+      - name: Stage the package folder (the assembly, the manifest, the changelog and the icon, nothing else)
         run: |
           set -eu
           mkdir -p "dist/$PLUGIN_ID"
           cp "$PROJECT_DIR/bin/Release/net8.0/Innovayse.Hostpanel.Plugins.Virtualizor.dll" "dist/$PLUGIN_ID/"
           cp "$PROJECT_DIR/plugin.json" "dist/$PLUGIN_ID/"
           cp CHANGELOG.md "dist/$PLUGIN_ID/"
-          # The listing icon and screenshots are not in the repository yet (see README); they are copied once added.
+          mkdir -p "dist/$PLUGIN_ID/assets"
+          cp "$PROJECT_DIR/assets/icon.svg" "dist/$PLUGIN_ID/assets/"
           count=$(find "dist/$PLUGIN_ID" -type f | wc -l)
-          if [ "$count" -ne 3 ]; then
-            echo "Expected the assembly, the manifest and the changelog only, found $count files."
+          if [ "$count" -ne 4 ]; then
+            echo "Expected the assembly, the manifest, the changelog and the icon only, found $count files."
             exit 1
           fi
 

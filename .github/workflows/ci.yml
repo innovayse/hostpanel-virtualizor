@@ -56,10 +56,11 @@ jobs:
           cp "$out/Innovayse.Hostpanel.Plugins.Virtualizor.dll" dist/virtualizor/
           cp "$PROJECT_DIR/plugin.json" dist/virtualizor/
           cp CHANGELOG.md dist/virtualizor/
-          # The listing icon and screenshots are not in the repository yet (see README); they are copied once added.
+          mkdir -p dist/virtualizor/assets
+          cp "$PROJECT_DIR/assets/icon.svg" dist/virtualizor/assets/
           count=$(find dist/virtualizor -type f | wc -l)
-          if [ "$count" -ne 3 ]; then
-            echo "Expected the assembly, the manifest and the changelog only, found $count files."
+          if [ "$count" -ne 4 ]; then
+            echo "Expected the assembly, the manifest, the changelog and the icon only, found $count files."
             exit 1
           fi
           if [ -e "$out/Hostpanel.Sdk.dll" ]; then

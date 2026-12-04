@@ -157,7 +157,7 @@ Read `rules/` before changing anything. Releases are described in `rules/plugin.
 
 ## Before the first release
 
-- Add the listing icon (`src/Innovayse.Hostpanel.Plugins.Virtualizor/assets/icon.png`, referenced from `plugin.json` and
-  the project file), the cover and the screenshots (`screenshots/*.webp` with SVG sources in `design/`) from the vendor's
+- The listing icon is in place (`src/Innovayse.Hostpanel.Plugins.Virtualizor/assets/icon.svg`, the official mark from
+  the vendor's website). Add the cover and the screenshots (`screenshots/*.webp` with SVG sources in `design/`) from the vendor's
   official brand assets, and the listing tests and packaging steps for them, as in the other plugin repositories.
 - Run the plugin against a real panel and check every assumption above.
